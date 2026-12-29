@@ -1,0 +1,15 @@
+Supplier: Meridian Components
+Quote number: MC-2471
+Quote date: 2026-12-21
+Valid until: 2027-12-31
+Currency: SAR
+Delivery days: 7
+Payment terms: Net 45 days
+Shipping: 180
+Tax: 0
+Discount: 0
+
+SKU | Description | Qty | UOM | Unit Price
+BRG-6205 | Sealed bearing 6205 | 20 | EA | 38.00
+BLT-A42 | Industrial drive belt | 10 | EA | 79.00
+FLT-H20 | Hydraulic filter | 5 | EA | 132.00

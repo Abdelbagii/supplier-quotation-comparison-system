@@ -1,0 +1,15 @@
+Supplier: Northline Industrial Supply
+Quote number: NL-1027
+Quote date: 2026-12-20
+Valid until: 2027-12-31
+Currency: SAR
+Delivery days: 12
+Payment terms: Net 30 days
+Shipping: 250
+Tax: 0
+Discount: 100
+
+SKU | Description | Qty | UOM | Unit Price
+BRG-6205 | Sealed bearing 6205 | 20 | EA | 36.50
+BLT-A42 | Industrial drive belt | 10 | EA | 82.00
+FLT-H20 | Hydraulic filter | 5 | EA | 145.00

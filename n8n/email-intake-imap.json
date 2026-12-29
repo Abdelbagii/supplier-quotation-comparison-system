@@ -1,0 +1,90 @@
+{
+  "name": "Supplier quotation email intake (IMAP)",
+  "nodes": [
+    {
+      "parameters": {
+        "mailbox": "INBOX",
+        "postProcessAction": "nothing",
+        "downloadAttachments": true,
+        "format": "resolved",
+        "options": {}
+      },
+      "id": "email-trigger",
+      "name": "Read supplier email",
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = [];\nconst incoming = $input.all();\nfor (let i = 0; i < incoming.length; i++) {\n  const binary = incoming[i].binary || {};\n  for (const [key, meta] of Object.entries(binary)) {\n    const filename = meta.fileName || \"\";\n    if (!/\\.(pdf|txt)$/i.test(filename)) continue;\n    const buffer = await this.helpers.getBinaryDataBuffer(i, key);\n    if (buffer.length > 8 * 1024 * 1024) throw new Error(\"Quotation attachment exceeds 8 MB: \" + filename);\n    result.push({ json: { filename, content_base64: buffer.toString(\"base64\") } });\n  }\n}\nreturn result;"
+      },
+      "id": "attachments",
+      "name": "Prepare PDF and TXT attachments",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:5000/api/quotes/intake",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer REPLACE_WITH_LOCAL_INTAKE_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "draft",
+      "name": "Create draft quotation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        530,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Read supplier email": {
+      "main": [
+        [
+          {
+            "node": "Prepare PDF and TXT attachments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare PDF and TXT attachments": {
+      "main": [
+        [
+          {
+            "node": "Create draft quotation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

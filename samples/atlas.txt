@@ -1,0 +1,15 @@
+Supplier: Atlas Equipment Trading
+Quote number: AT-553
+Quote date: 2026-12-22
+Valid until: 2027-12-31
+Currency: SAR
+Delivery days: 18
+Payment terms: 50% advance
+Shipping: 100
+Tax: 0
+Discount: 0
+
+SKU | Description | Qty | UOM | Unit Price
+BRG-6205 | Sealed bearing 6205 | 20 | EA | 34.00
+BLT-A42 | Industrial drive belt | 10 | EA | 85.00
+FLT-H20 | Hydraulic filter | 5 | EA | 154.00

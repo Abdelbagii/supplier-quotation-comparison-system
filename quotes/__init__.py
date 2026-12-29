@@ -1,0 +1,1 @@
+"""Supplier quotation comparison prototype."""

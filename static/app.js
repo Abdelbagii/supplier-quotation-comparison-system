@@ -1,0 +1,1 @@
+document.addEventListener("click",e=>{if(e.target.id==="add-row"){const tpl=document.querySelector("#row-template"),items=document.querySelector("#items");if(tpl&&items&&items.children.length<100)items.append(tpl.content.cloneNode(true));}if(e.target.classList.contains("remove-row"))e.target.closest("tr")?.remove();});
